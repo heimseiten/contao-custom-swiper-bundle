@@ -7,7 +7,18 @@
     {{ parent() }}
 {% endblock %}
 
+{# Number or 'auto' (as typed in the backend, with or without quotes) as a JavaScript value;
+   empty or unusable input gets the fallback, so the script always stays executable. #}
+{% macro js_slides(value, fallback, allowAuto = true) %}
+    {%- set value = value|default('')|trim|trim("'\"")|trim|lower|replace({',': '.'}) -%}
+    {%- if allowAuto and value == 'auto' -%}'auto'
+    {%- elseif value matches '/^(\\d+(\\.\\d*)?|\\.\\d+)$/' -%}{{ value }}
+    {%- else -%}{{ fallback }}
+    {%- endif -%}
+{% endmacro %}
+
 {% block content %}
+  {% import _self as swiper_values %}
   {% set slider_attributes = attrs()
       .addClass('custom_swiper')
       .set('data-settings', slider_settings|json_encode)
@@ -103,8 +114,8 @@
           spaceBetween: 5,
           
           {% if data.sliderThumbsSlidesPerView %}
-            slidesPerView: {{data.sliderThumbsSlidesPerView}},
-            slidesPerGroup: {{data.sliderThumbsSlidesPerView}},
+            slidesPerView: {{ swiper_values.js_slides(data.sliderThumbsSlidesPerView, 4) }},
+            slidesPerGroup: {{ swiper_values.js_slides(data.sliderThumbsSlidesPerView, data.sliderThumbsSlidesPerView matches '/auto/i' ? 1 : 4, false) }},
           {% else %}
             slidesPerView: 4,
             slidesPerGroup: 4,
@@ -204,8 +215,8 @@
           breakpoints: {
             {% if data.sliderBreakpoint1 %}
               {{ data.sliderBreakpoint1 }}: {
-                slidesPerView: {{ data.sliderSlidesPerViewBreakpoint1 }},
-                slidesPerGroup: {{ data.sliderSlidesPerGroupBreakpoint1 }},
+                slidesPerView: {{ swiper_values.js_slides(data.sliderSlidesPerViewBreakpoint1, 1) }},
+                slidesPerGroup: {{ swiper_values.js_slides(data.sliderSlidesPerGroupBreakpoint1, 1, false) }},
                 spaceBetween: {{ data.sliderSpaceBetweenBreakpoint1 }},
                 {% if data.sliderCenteredSlidesBreakpoint1 %}
                     centeredSlides: true,
@@ -214,8 +225,8 @@
             {% endif %}
             {% if data.sliderBreakpoint2 %}
               {{ data.sliderBreakpoint2 }}: {
-                slidesPerView: {{ data.sliderSlidesPerViewBreakpoint2 }},
-                slidesPerGroup: {{ data.sliderSlidesPerGroupBreakpoint2 }},
+                slidesPerView: {{ swiper_values.js_slides(data.sliderSlidesPerViewBreakpoint2, 1) }},
+                slidesPerGroup: {{ swiper_values.js_slides(data.sliderSlidesPerGroupBreakpoint2, 1, false) }},
                 spaceBetween: {{ data.sliderSpaceBetweenBreakpoint2 }},
                 {% if data.sliderCenteredSlidesBreakpoint2 %}
                     centeredSlides: true,
@@ -224,8 +235,8 @@
             {% endif %}
             {% if data.sliderBreakpoint3 %}
               {{ data.sliderBreakpoint3 }}: {
-                slidesPerView: {{ data.sliderSlidesPerViewBreakpoint3 }},
-                slidesPerGroup: {{ data.sliderSlidesPerGroupBreakpoint3 }},
+                slidesPerView: {{ swiper_values.js_slides(data.sliderSlidesPerViewBreakpoint3, 1) }},
+                slidesPerGroup: {{ swiper_values.js_slides(data.sliderSlidesPerGroupBreakpoint3, 1, false) }},
                 spaceBetween: {{ data.sliderSpaceBetweenBreakpoint3 }},
                 {% if data.sliderCenteredSlidesBreakpoint3 %}
                     centeredSlides: true,
@@ -234,8 +245,8 @@
             {% endif %}
             {% if data.sliderBreakpoint4 %}
               {{ data.sliderBreakpoint4 }}: {
-                slidesPerView: {{ data.sliderSlidesPerViewBreakpoint4 }},
-                slidesPerGroup: {{ data.sliderSlidesPerGroupBreakpoint4 }},
+                slidesPerView: {{ swiper_values.js_slides(data.sliderSlidesPerViewBreakpoint4, 1) }},
+                slidesPerGroup: {{ swiper_values.js_slides(data.sliderSlidesPerGroupBreakpoint4, 1, false) }},
                 spaceBetween: {{ data.sliderSpaceBetweenBreakpoint4 }},
                 {% if data.sliderCenteredSlidesBreakpoint4 %}
                     centeredSlides: true,
