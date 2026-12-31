@@ -146,7 +146,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['sliderBreakpoint1'] = [
     'exclude' => true,
     'default' => 1,
     'inputType' => 'text',
-    'eval' => ['maxlength' => 4, 'tl_class' => 'w16 clr'],
+    'eval' => ['rgxp' => 'natural', 'maxlength' => 4, 'tl_class' => 'w16 clr'],
     'sql' => "varchar(4) NOT NULL default '0'",
 ];
 
@@ -190,7 +190,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['sliderBreakpoint2'] = [
     'exclude' => true,
     'default' => 768,
     'inputType' => 'text',
-    'eval' => ['maxlength' => 4, 'tl_class' => 'w16 clr'],
+    'eval' => ['rgxp' => 'natural', 'maxlength' => 4, 'tl_class' => 'w16 clr'],
     'sql' => "varchar(4) NOT NULL default '768'",
 ];
 
@@ -234,7 +234,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['sliderBreakpoint3'] = [
     'exclude' => true,
     'default' => 1024,
     'inputType' => 'text',
-    'eval' => ['maxlength' => 4, 'tl_class' => 'w16 clr'],
+    'eval' => ['rgxp' => 'natural', 'maxlength' => 4, 'tl_class' => 'w16 clr'],
     'sql' => "varchar(4) NOT NULL default '1024'",
 ];
 
@@ -278,7 +278,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['sliderBreakpoint4'] = [
     'exclude' => true,
     'default' => 1441,
     'inputType' => 'text',
-    'eval' => ['maxlength' => 4, 'tl_class' => 'w16 clr'],
+    'eval' => ['rgxp' => 'natural', 'maxlength' => 4, 'tl_class' => 'w16 clr'],
     'sql' => "varchar(4) NOT NULL default '1441'",
 ];
 
